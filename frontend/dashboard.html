@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – SAMPADA</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="dashboard">
+  <header class="topbar">
+    <div>
+      <strong>SAMPADA</strong>
+      <span id="roleBadge" class="badge"></span>
+    </div>
+    <div class="row">
+      <span id="userLabel" class="muted"></span>
+      <button id="logoutBtn" class="btn" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="msg hidden"></div>
+
+    <!-- ADMIN ANALYTICS (Chart.js) -->
+    <section class="card hidden" data-roles="admin">
+      <h2>Utilization &amp; Booking Analytics</h2>
+      <div id="kpiRow" class="kpi-grid"></div>
+      <div class="chart-grid">
+        <div class="chart-box"><canvas id="statusChart"></canvas></div>
+        <div class="chart-box"><canvas id="categoryChart"></canvas></div>
+        <div class="chart-box wide"><canvas id="utilChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- CAMPUS RESOURCES (All roles read; Admin manages) -->
+    <section class="card">
+      <div class="between">
+        <h2>Campus Resources</h2>
+        <div class="row">
+          <input id="resSearch" placeholder="Search name or location..." />
+          <select id="resTypeFilter"><option value="all">All Types</option></select>
+        </div>
+      </div>
+
+      <form id="resForm" class="inline-form hidden" data-roles="admin">
+        <input id="resId" type="hidden" />
+        <input id="resName" required placeholder="Resource name" />
+        <select id="resType" required></select>
+        <input id="resLocation" required placeholder="Location" />
+        <input id="resCap" type="number" min="1" required placeholder="Capacity" />
+        <select id="resStatus">
+          <option value="available">available</option>
+          <option value="maintenance">maintenance</option>
+          <option value="unavailable">unavailable</option>
+        </select>
+        <button type="submit" class="btn primary">Save</button>
+        <button type="button" id="resReset" class="btn">Clear</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Type</th><th>Location</th><th>Cap</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="resBody"></tbody>
+        </table>
+      </div>
+      <div id="slotsBox" class="msg info hidden"></div>
+    </section>
+
+    <!-- BOOKING FORM (Faculty & Admin only) -->
+    <section class="card hidden" data-roles="faculty admin">
+      <h2>Book a Resource</h2>
+      <form id="bookForm" class="grid-form">
+        <label>Resource <select id="bookRes" required></select></label>
+        <label>Date <input id="bookDate" type="date" required /></label>
+        <label>Start <input id="bookStart" type="time" value="10:00" required /></label>
+        <label>End <input id="bookEnd" type="time" value="12:00" required /></label>
+        <label class="wide">Purpose <input id="bookPurpose" required placeholder="e.g., CS401 Lab Session" /></label>
+        <div class="row wide">
+          <button id="checkBtn" type="button" class="btn">Check Availability</button>
+          <button type="submit" class="btn primary">Submit Booking</button>
+        </div>
+      </form>
+      <div id="bookFeedback" class="hidden"></div>
+    </section>
+
+    <!-- BOOKINGS TABLE (Faculty own / Admin all) -->
+    <section class="card hidden" data-roles="faculty admin">
+      <h2 id="bookingsTitle">Bookings</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>User</th><th>Resource</th><th>Date &amp; Time</th><th>Purpose</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="bookBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- USERS TABLE (Admin only) -->
+    <section class="card hidden" data-roles="admin">
+      <h2>Registered Users</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th></tr></thead>
+          <tbody id="userBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

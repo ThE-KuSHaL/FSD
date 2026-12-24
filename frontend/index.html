@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAMPADA – Campus Resource Management</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="auth">
+  <main class="auth-wrap">
+    <section class="card auth-card">
+      <h1>SAMPADA</h1>
+      <p class="muted">Smart Academic &amp; Resource Management</p>
+
+      <div class="tabs">
+        <button id="loginTab" class="active" type="button">Sign In</button>
+        <button id="regTab" type="button">Register</button>
+      </div>
+
+      <div id="authMsg" class="msg hidden"></div>
+
+      <form id="loginForm">
+        <label>Email <input id="loginEmail" type="email" required placeholder="you@sampada.edu" /></label>
+        <label>Password <input id="loginPass" type="password" required placeholder="Enter password" /></label>
+        <button type="submit" class="btn primary full">Sign In</button>
+      </form>
+
+      <form id="regForm" class="hidden">
+        <label>Full Name <input id="regName" required placeholder="Priya Verma" /></label>
+        <label>Email <input id="regEmail" type="email" required placeholder="priya@sampada.edu" /></label>
+        <label>Department <input id="regDept" required placeholder="Computer Science" /></label>
+        <label>Role
+          <select id="regRole">
+            <option value="student">Student (Read-Only)</option>
+            <option value="faculty">Faculty (Can Book)</option>
+          </select>
+        </label>
+        <label>Password <input id="regPass" type="password" minlength="6" required placeholder="Min 6 characters" /></label>
+        <button type="submit" class="btn primary full">Create Account</button>
+      </form>
+
+      <div class="demo-box">
+        <strong>Demo Accounts (after seed):</strong><br />
+        Admin: <code>admin@sampada.edu</code> / <code>Admin@12345</code><br />
+        Faculty: <code>faculty@sampada.edu</code> / <code>Password@123</code><br />
+        Student: <code>student@sampada.edu</code> / <code>Password@123</code>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "info": {
+    "name": "SAMPADA Simple API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "resourceId", "value": "" },
+    { "key": "bookingId", "value": "" }
+  ],
+  "item": [
+    { "name": "1. Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    {
+      "name": "2. Login (Admin)",
+      "event": [{ "listen": "test", "script": { "exec": ["const d = pm.response.json(); if (d.token) pm.collectionVariables.set('token', d.token);"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": { "mode": "raw", "raw": "{\"email\":\"admin@sampada.edu\",\"password\":\"Admin@12345\"}" }
+      }
+    },
+    {
+      "name": "3. List Resources",
+      "event": [{ "listen": "test", "script": { "exec": ["const d = pm.response.json(); if (d.resources?.[0]) pm.collectionVariables.set('resourceId', d.resources[0]._id);"] } }],
+      "request": { "method": "GET", "url": "{{baseUrl}}/resources" }
+    },
+    {
+      "name": "4. Create Booking (Faculty/Admin)",
+      "event": [{ "listen": "test", "script": { "exec": ["const d = pm.response.json(); if (d.booking) pm.collectionVariables.set('bookingId', d.booking._id);"] } }],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/bookings",
+        "body": { "mode": "raw", "raw": "{\"resourceId\":\"{{resourceId}}\",\"date\":\"2027-02-15\",\"startTime\":\"10:00\",\"endTime\":\"12:00\",\"purpose\":\"Demo Workshop\"}" }
+      }
+    },
+    {
+      "name": "5. Conflict Check (Expect 409 + Suggestions)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/bookings",
+        "body": { "mode": "raw", "raw": "{\"resourceId\":\"{{resourceId}}\",\"date\":\"2027-02-15\",\"startTime\":\"11:00\",\"endTime\":\"13:00\",\"purpose\":\"Overlapping Test\"}" }
+      }
+    },
+    {
+      "name": "6. Approve Booking (Admin)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/bookings/{{bookingId}}/status",
+        "body": { "mode": "raw", "raw": "{\"status\":\"approved\",\"remarks\":\"Confirmed\"}" }
+      }
+    },
+    {
+      "name": "7. Analytics (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/analytics"
+      }
+    }
+  ]
+}
